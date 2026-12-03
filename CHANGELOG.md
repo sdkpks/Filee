@@ -147,6 +147,18 @@ en: The progress ring's time at the cursor (5, 10, 15 seconds or Always) can be 
   **Resize**: Automatic (as before: ImageMagick picks Lanczos for shrinking and Mitchell for enlarging), Lanczos,
   Mitchell, Catmull-Rom (the sharp bicubic), Bilinear, Box, or Nearest neighbour for pixel art. The same filter is
   used when a picture is scaled to fit a format's size limit or a maximum file size, and for icons and cursors (ICO, CUR and ICNS).
+ko: 이미지 고화질 확대에서 직접 가진 NCNN 모델(.param + .bin)을 "모델 추가…"로 추가할 수 있고, 애니메이션용 모델도 새로 들어왔어요
+en: Upscale takes your own NCNN models (.param + .bin) with "Add model…", and a new built-in model for anime
+-->
+
+- **Your own upscaling models** (#1869). The Upscale window and the preset editor have an **Add model…** button: pick
+  an NCNN model's `.param` file (its `.bin` of the same name beside it) and say once whether it upscales 2×, 3× or
+  4×. The model is copied into Filee's engines folder and listed after the built-in ones, under its file name. Filee
+  records its checksum and checks it before each run, so a file changed afterwards is refused rather than run; add
+  it again to use the new one. A name that is a built-in model's, or that has spaces or other signs, is refused. A
+  preset naming a custom model that isn't added on this computer (for example one shared from another PC) is greyed
+  out with the reason. The trash button removes a custom model. Also new in the built-in list: **RealESRGAN Anime
+  Video v3** (`realesr-animevideov3-x4`, BSD-3-Clause), a small, fast model for anime and cartoon pictures.
 
 - **No update notice over full-screen games** (#1897). The "new version" card in the bottom-right corner could appear
   on top of a full-screen game, where it looked like something that didn't belong there. While a full-screen game or
