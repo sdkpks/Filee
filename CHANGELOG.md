@@ -126,6 +126,8 @@ ko: PDF·Word·웹 페이지의 표를 Excel로 바꿀 때 머리글 병합은 �
 en: Tables from PDF, Word and web pages can keep their header merges in Excel and fill categories into every row, ready for filters and pivot tables (new presets do this by default)
 ko: 매크로가 포함된 PowerPoint 슬라이드 쇼(.ppsm)를 PDF와 다른 프레젠테이션 형식으로 변환할 수 있어요
 en: Macro-enabled PowerPoint slide shows (.ppsm) convert to PDF and the other presentation formats
+ko: 번역에 Ollama 대신 이 컴퓨터의 OpenAI 호환 서버(/v1, 예: llama.cpp, LM Studio)를 쓸 수 있어요
+en: Translation can use an OpenAI-compatible server on this computer (/v1, such as llama.cpp or LM Studio) instead of Ollama
 ko: 흑백 프리셋으로 PDF를 바꾸면 글자와 도형은 그대로 두고 흑백 PDF가 나와요 (Ghostscript 필요)
 en: The Grayscale preset turns a PDF gray and keeps its text, shapes and notes as they are (needs Ghostscript)
 ko: 이미지 프리셋에서 크기 조정 방식(Lanczos, Mitchell, Catmull-Rom, 바이리니어, 박스, 최근접 이웃)을 고를 수 있어요
@@ -135,6 +137,12 @@ en: Cut a clip lists a video's marked frames with a note each, and exports them 
 ko: 설정 → 테마의 진행 링 카드에서 링을 보여 주는 시간(5·10·15초 또는 항상)을 고를 수 있어요
 en: The progress ring's time at the cursor (5, 10, 15 seconds or Always) can be set in Settings → Theme
 -->
+
+- **Translate with an OpenAI-compatible local server** (#1722). Settings → Engines → Translator → **AI server**
+  switches translation from Ollama to a server with an OpenAI-compatible API (`/v1`), such as llama.cpp, LM Studio
+  or vLLM, at an address like `http://localhost:8080/v1`. Only an address on this computer is used, so documents
+  stay here. A server that needs a key gets it from the `FILEE_AI_API_KEY` environment variable, read when Filee
+  starts and passed to no other program. Ollama stays the default, and nothing changes until you switch.
 
 - **Grayscale PDFs** (#1930). The **Grayscale** preset on a PDF used to give back the PDF in colour. It now
   comes out gray: text stays text you can select, shapes stay sharp, pictures become gray and notes stay notes, with
